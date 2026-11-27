@@ -1,0 +1,9 @@
+.git
+.env
+.env*
+**/.env*
+node_modules
+deploy
+.claude
+**/.vercel
+__pycache__

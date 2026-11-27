@@ -33,5 +33,15 @@ html = html.replace('<meta property="og:image" content="assets/', f'<meta proper
 html = html.replace('<title>', f'<link rel="canonical" href="{SITE}/">\n<title>', 1)
 
 (out / 'index.html').write_text(html, encoding='utf-8')
+
+# página de política de privacidade (LGPD), com os mesmos caminhos ajustados
+priv = (raiz / 'wireframe' / 'privacidade.html').read_text(encoding='utf-8')
+for rel in sorted(set(re.findall(r'\.\./design-system/project/([^"\'\s),?#]+)', priv))):
+    destino = out / 'assets' / rel
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ds / rel, destino)
+priv = priv.replace('../design-system/project/', 'assets/')
+priv = priv.replace('<title>', '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<title>', 1)
+(out / 'privacidade.html').write_text(priv, encoding='utf-8')
 (out / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
 print(f'ok: {len(usados)} arquivos copiados para {out}')

@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../design-system/project/components/bundle.css">
 <script>
 /* Animações: só liga se o sistema não pede menos movimento e o navegador suporta o que precisamos */
-if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) { document.documentElement.classList.add('anim'); var vi=false; try{ vi=sessionStorage.getItem('arco-intro')==='1'; sessionStorage.setItem('arco-intro','1'); }catch(e){} if(!vi) document.documentElement.classList.add('intro-on'); }
+if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) { document.documentElement.classList.add('anim'); var vi=false; try{ vi=sessionStorage.getItem('arco-intro')==='1'; sessionStorage.setItem('arco-intro','1'); }catch(e){} if(!vi && window.innerWidth > 760) document.documentElement.classList.add('intro-on'); /* no celular não tem abertura: o conteúdo aparece na hora */ }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,7 +128,7 @@ html.anim .hero-selos{animation-delay:.24s}
 html.anim .hero-avaliacao{animation-delay:.5s}
 html.anim .hero-foto{animation:some-in 1.4s ease-out both}
 html.anim .hero-midia::before{animation:some-in 1.4s ease-out .2s both}
-@media (max-width:760px){html.anim .hero-foto{animation:some-in 1s ease both}}
+@media (max-width:760px){html.anim .hero-foto{animation:some-in .5s ease both}html.anim .hero-chip,html.anim .hero-titulo,html.anim .hero .arco-apoio,html.anim .hero .arco-hero-acoes,html.anim .hero-selos,html.anim .hero-avaliacao{animation-duration:.5s}}
 /* 2. Revelar ao rolar (a classe .revela é posta pelo JS) */
 html.anim .revela{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--atraso,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--atraso,0s)}
 html.anim .revela.is-visivel{opacity:1;transform:none}
@@ -486,14 +486,14 @@ window.ARCO_MEDICAO = { ga4: 'G-XXXXXXXXXX', pixel: '000000000000000' };
       <a class="arco-menu-logo hero-logo" href="#topo"><svg viewBox="0 0 330 80" width="168" height="41" role="img" aria-label="Arco Odontologia"><g transform="translate(0 8) scale(1.125 1.1428)"><path class="logo-arco1" pathLength="1" d="M8 8 C8 40 20 50 32 50 C44 50 56 40 56 8" fill="none" stroke="#2F5D57" stroke-width="7" stroke-linecap="round"/><path class="logo-arco2" pathLength="1" d="M21 8 C21 28 26 35 32 35 C38 35 43 28 43 8" fill="none" stroke="#E3A03A" stroke-width="5" stroke-linecap="round"/></g><text class="logo-nome" x="88" y="50" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="46" letter-spacing="-1.6" fill="#16242A">arco</text><text x="91" y="70" font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="4.2" fill="#2F5D57" class="logo-sub">ODONTOLOGIA</text></svg></a>
       <div class="arco-menu-links" id="menu-links"><a href="#tratamentos">Tratamentos</a><a href="#como-funciona">Como funciona</a><a href="#equipe">Equipe</a><a href="#duvidas">Dúvidas</a></div>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-links">Menu<svg class="tres" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M8 12h12M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <a class="arco-btn arco-btn-zap" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D.%20%5Bmenu%5D" target="_blank" rel="noopener"><span>Agendar<span class="so-desk"> avaliação</span></span><span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
+      <a class="arco-btn arco-btn-zap" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D." data-secao="menu" target="_blank" rel="noopener"><span>Agendar<span class="so-desk"> avaliação</span></span><span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
     </nav>
     <div class="hero-grade">
       <div class="hero-texto">
         <h1 class="hero-h1"><span class="arco-titulo hero-titulo">Todo sorriso tem um desenho. <span>O seu, você vê antes de começar.</span></span></h1>
         <p class="arco-apoio">Na primeira consulta, o escaneamento 3D mostra na tela como vai ficar. Você sai com o plano, o prazo e o valor por escrito.</p>
         <div class="arco-hero-acoes">
-          <a class="arco-btn arco-btn-zap" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D.%20%5Bhero%5D" target="_blank" rel="noopener">Agendar minha avaliação<span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path><path d="M8.5 9.5h7M8.5 12.5h4"></path></svg></span></a>
+          <a class="arco-btn arco-btn-zap" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D." data-secao="hero" target="_blank" rel="noopener">Agendar minha avaliação<span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path><path d="M8.5 9.5h7M8.5 12.5h4"></path></svg></span></a>
           <a class="arco-btn arco-btn-contorno" href="#tratamentos">Ver tratamentos</a>
         </div>
         <ul class="hero-selos"><li class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Jardim Botânico, Ribeirão Preto</li><li>Planejamento digital 3D</li><li>Sedação consciente</li></ul>
@@ -530,10 +530,10 @@ window.ARCO_MEDICAO = { ga4: 'G-XXXXXXXXXX', pixel: '000000000000000' };
         <p class="arco-apoio">Na avaliação, a doutora explica o que faz sentido para o seu caso, e você decide com calma.</p>
       </div>
       <div class="grade-4 trat-galeria">
-        <article class="arco-cartao arco-trat"><div class="arco-trat-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/implante-modelo.webp" alt="Modelo de arcada mostrando um implante"></div><div class="arco-trat-corpo"><h3>Implante unitário</h3><p>Repõe um dente perdido com uma raiz de titânio e uma coroa na cor dos seus dentes.</p><a class="arco-link" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20saber%20mais%20sobre%20implante%20unit%C3%A1rio.%20%5Btrat-implante%5D" target="_blank" rel="noopener">Saiba mais</a></div></article>
-        <article class="arco-cartao arco-trat"><div class="arco-trat-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/trat-implante.webp" alt="Paciente de cerca de 60 anos sorrindo na cadeira"></div><div class="arco-trat-corpo"><h3>Dentadura fixa</h3><p>Uma arcada inteira presa em implantes, para quem quer deixar a prótese móvel para trás.</p><a class="arco-link" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20saber%20mais%20sobre%20dentadura%20fixa%20%28protocolo%29.%20%5Btrat-protocolo%5D" target="_blank" rel="noopener">Saiba mais</a></div></article>
-        <article class="arco-cartao arco-trat"><div class="arco-trat-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/trat-lentes.webp" alt="Sorriso natural em close"></div><div class="arco-trat-corpo"><h3>Lentes de contato dental</h3><p>Lâminas finas que corrigem cor e formato, desenhadas para o seu rosto.</p><a class="arco-link" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20saber%20mais%20sobre%20lentes%20de%20contato%20dental.%20%5Btrat-lentes%5D" target="_blank" rel="noopener">Saiba mais</a></div></article>
-        <article class="arco-cartao arco-trat"><div class="arco-trat-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/trat-clareamento.webp" alt="Dentista comparando a escala de cor com os dentes da paciente"></div><div class="arco-trat-corpo"><h3>Clareamento</h3><p>Alguns tons mais claros, com a cor escolhida junto com você.</p><a class="arco-link" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20saber%20mais%20sobre%20clareamento.%20%5Btrat-clareamento%5D" target="_blank" rel="noopener">Saiba mais</a></div></article>
+        <article class="arco-cartao arco-trat"><div class="arco-trat-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/implante-modelo.webp" alt="Modelo de arcada mostrando um implante"></div><div class="arco-trat-corpo"><h3>Implante unitário</h3><p>Repõe um dente perdido com uma raiz de titânio e uma coroa na cor dos seus dentes.</p><a class="arco-link" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20saber%20mais%20sobre%20implante%20unit%C3%A1rio." data-secao="trat-implante" target="_blank" rel="noopener">Saiba mais</a></div></article>
+        <article class="arco-cartao arco-trat"><div class="arco-trat-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/trat-implante.webp" alt="Paciente de cerca de 60 anos sorrindo na cadeira"></div><div class="arco-trat-corpo"><h3>Dentadura fixa</h3><p>Uma arcada inteira presa em implantes, para quem quer deixar a prótese móvel para trás.</p><a class="arco-link" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20saber%20mais%20sobre%20dentadura%20fixa%20%28protocolo%29." data-secao="trat-protocolo" target="_blank" rel="noopener">Saiba mais</a></div></article>
+        <article class="arco-cartao arco-trat"><div class="arco-trat-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/trat-lentes.webp" alt="Sorriso natural em close"></div><div class="arco-trat-corpo"><h3>Lentes de contato dental</h3><p>Lâminas finas que corrigem cor e formato, desenhadas para o seu rosto.</p><a class="arco-link" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20saber%20mais%20sobre%20lentes%20de%20contato%20dental." data-secao="trat-lentes" target="_blank" rel="noopener">Saiba mais</a></div></article>
+        <article class="arco-cartao arco-trat"><div class="arco-trat-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/trat-clareamento.webp" alt="Dentista comparando a escala de cor com os dentes da paciente"></div><div class="arco-trat-corpo"><h3>Clareamento</h3><p>Alguns tons mais claros, com a cor escolhida junto com você.</p><a class="arco-link" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20saber%20mais%20sobre%20clareamento." data-secao="trat-clareamento" target="_blank" rel="noopener">Saiba mais</a></div></article>
       </div>
     </div>
   </section>
@@ -554,7 +554,7 @@ window.ARCO_MEDICAO = { ga4: 'G-XXXXXXXXXX', pixel: '000000000000000' };
       <figure class="arco-cartao-foto como-foto"><img loading="lazy" decoding="async" src="../design-system/project/assets/Fotos/planejamento-tela.webp" alt="Tela do computador mostrando o escaneamento 3D da arcada dentária"><figcaption><b>Planejamento digital</b><span>Você vê o escaneamento da sua boca na tela, ao lado da doutora.</span></figcaption></figure>
       </div>
       <div class="acao-secao">
-        <a class="arco-btn arco-btn-zap" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D.%20%5Bcomo-funciona%5D" target="_blank" rel="noopener">Agendar minha avaliação<span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path><path d="M8.5 9.5h7M8.5 12.5h4"></path></svg></span></a>
+        <a class="arco-btn arco-btn-zap" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D." data-secao="como-funciona" target="_blank" rel="noopener">Agendar minha avaliação<span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path><path d="M8.5 9.5h7M8.5 12.5h4"></path></svg></span></a>
         <ul class="arco-selos"><li>Sedação consciente</li><li>Plano e valor por escrito</li><li>Sábado de manhã</li></ul>
       </div>
     </div>
@@ -696,7 +696,7 @@ window.ARCO_MEDICAO = { ga4: 'G-XXXXXXXXXX', pixel: '000000000000000' };
         <div class="rodape-chamada"><p class="arco-rotulo">Primeiro passo</p><h2 class="arco-titulo">Seu novo sorriso <span>começa com uma <em>conversa.</em></span></h2></div>
         <div class="rodape-cartao">
           <p class="rodape-cartao-texto">Fale com a recepção pelo WhatsApp e marque a sua avaliação.</p>
-          <a class="arco-btn arco-btn-claro" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D.%20%5Bfinal%5D" target="_blank" rel="noopener">Agendar minha avaliação<span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path><path d="M8.5 9.5h7M8.5 12.5h4"></path></svg></span></a>
+          <a class="arco-btn arco-btn-claro" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D." data-secao="final" target="_blank" rel="noopener">Agendar minha avaliação<span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path><path d="M8.5 9.5h7M8.5 12.5h4"></path></svg></span></a>
           <ul class="rodape-passos"><li>Avaliação com escaneamento 3D</li><li>Plano e valor por escrito</li></ul>
         </div>
       </div>
@@ -708,7 +708,7 @@ window.ARCO_MEDICAO = { ga4: 'G-XXXXXXXXXX', pixel: '000000000000000' };
       <div class="rodape-base">
         <a class="rodape-logo" href="#topo" aria-label="Arco Odontologia, voltar ao topo"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M8 8 C8 40 20 50 32 50 C44 50 56 40 56 8" fill="none" stroke="#CFE8DF" stroke-width="7" stroke-linecap="round"/><path d="M21 8 C21 28 26 35 32 35 C38 35 43 28 43 8" fill="none" stroke="#E3A03A" stroke-width="5" stroke-linecap="round"/></svg><span><strong>arco</strong><small>ODONTOLOGIA</small></span></a>
         <div class="rodape-legal">
-          <p class="arco-legal"><span>RESPONSÁVEL TÉCNICA · DRA. LÍVIA ANDRADE · CRO-SP 000000</span><span><a href="#topo">POLÍTICA DE PRIVACIDADE</a> · <button class="cookies-link" type="button" data-cookies="abrir">COOKIES</button></span></p>
+          <p class="arco-legal"><span>RESPONSÁVEL TÉCNICA · DRA. LÍVIA ANDRADE · CRO-SP 000000</span><span><a href="privacidade.html">POLÍTICA DE PRIVACIDADE</a> · <button class="cookies-link" type="button" data-cookies="abrir">COOKIES</button></span></p>
           <p class="arco-legal"><span>ARCO ODONTOLOGIA É UMA MARCA FICTÍCIA DE PORTFÓLIO · NOMES, CRO E NÚMEROS SÃO EXEMPLOS</span></p>
         </div>
       </div>
@@ -718,13 +718,13 @@ window.ARCO_MEDICAO = { ga4: 'G-XXXXXXXXXX', pixel: '000000000000000' };
 </main>
 <section class="cookies" id="cookies" role="dialog" aria-labelledby="cookies-titulo" aria-describedby="cookies-texto" hidden>
   <h2 id="cookies-titulo">Sua privacidade</h2>
-  <p id="cookies-texto">Usamos cookies para entender como o site é usado e melhorar nossos anúncios. Você escolhe se autoriza. Detalhes na <a href="#topo">política de privacidade</a>.</p>
+  <p id="cookies-texto">Usamos cookies para entender como o site é usado e melhorar nossos anúncios. Você escolhe se autoriza. Detalhes na <a href="privacidade.html">política de privacidade</a>.</p>
   <div class="cookies-acoes">
     <button class="arco-btn arco-btn-zap" type="button" data-cookies="aceito">Aceitar</button>
     <button class="arco-btn arco-btn-contorno" type="button" data-cookies="recuso">Só os necessários</button>
   </div>
 </section>
-<a class="arco-btn arco-btn-zap arco-zap" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D.%20%5Bfixo%5D" target="_blank" rel="noopener">Agendar avaliação<span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path><path d="M8.5 9.5h7M8.5 12.5h4"></path></svg></span></a>
+<a class="arco-btn arco-btn-zap arco-zap" href="https://wa.me/5516900000000?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Arco%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20com%20escaneamento%203D." data-secao="fixo" target="_blank" rel="noopener">Agendar avaliação<span class="arco-btn-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"></path><path d="M8.5 9.5h7M8.5 12.5h4"></path></svg></span></a>
 <script>
 /* Botão fixo do WhatsApp só aparece depois que o CTA da hero sai da tela */
 (function(){var z=document.querySelector('.arco-zap'),c=document.querySelector('.hero-texto .arco-btn-zap');if(!z||!c||!('IntersectionObserver' in window)){if(z)z.classList.add('is-visivel');return}
@@ -810,7 +810,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classLi
 </script>
 <script>
 /* LGPD + medição: GA4 e Pixel do Meta só carregam depois do "Aceitar".
-   Evento de conversão: clique em qualquer botão de WhatsApp, com a seção (marcação [hero], [final]...) */
+   Evento de conversão: clique em qualquer botão de WhatsApp, com a seção (atributo data-secao="hero", "final"...) */
 (function(){
   var cfg = window.ARCO_MEDICAO || {}, CHAVE = 'arco-cookies', carregou = false;
   var demo = !cfg.ga4 || /X{4,}/.test(cfg.ga4) || !cfg.pixel || /^0+$/.test(cfg.pixel);
@@ -840,7 +840,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classLi
   // clique no WhatsApp = conversão (só é enviado se a pessoa aceitou)
   document.addEventListener('click', function(e){
     var a = e.target.closest('a[href*="wa.me/"]'); if (!a) return;
-    var m = decodeURIComponent(a.getAttribute('href')).match(/\[([^\]]+)\]/), secao = m ? m[1] : 'outro';
+    var secao = a.getAttribute('data-secao') || 'outro'; // qual botão foi clicado (não vai no texto da mensagem)
     if (ler() !== 'aceito') return;
     if (demo) { console.info('[medição] clique_whatsapp →', secao); return; }
     if (window.gtag) gtag('event', 'clique_whatsapp', { secao: secao });

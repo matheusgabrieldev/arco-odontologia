@@ -11,6 +11,14 @@ Landing page de uma clínica odontológica **fictícia**, feita para portfólio.
 - `marca/`, `pecas/`, `brandbook.html`: identidade visual
 - `build-deploy.py`: monta a pasta `deploy/` para publicar
 
+## Rodar no Docker
+
+```bash
+docker compose up -d --build
+```
+
+Abre em http://localhost:8085 (a política de privacidade fica em `/privacidade.html`).
+
 ## Publicar
 
 ```bash
